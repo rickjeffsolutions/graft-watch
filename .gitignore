@@ -1,0 +1,91 @@
+# graft-watch .gitignore
+# started from the node template and then completely mangled it — Priya circa Jan 2025
+
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+vendor/
+.yarn/cache
+
+# build output
+dist/
+build/
+out/
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+
+# python stuff (viability model lives here too now, thanks Dmitri)
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg
+*.egg-info/
+.eggs/
+venv/
+.venv/
+env/
+
+# perfusion API credentials — DO NOT COMMIT, told Marcus twice already
+.env
+.env.local
+.env.*.local
+secrets.json
+perfusion_creds.json
+# это сюда не должно попасть никогда
+api_keys.yml
+config/local*.yml
+config/prod*.yml
+
+# telemetry cache dumps — these get HUGE, ask me how I know (JIRA-3341)
+telemetry_cache/
+*.tcache
+*.perflog
+*.viability_dump
+organ_window_logs/
+/tmp/graft_*
+
+# database stuff
+*.sqlite
+*.sqlite3
+*.db
+data/raw/
+data/processed/    #← keep this? TODO: check with Fatima before removing
+
+# IDE garbage
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# test artifacts
+coverage/
+.nyc_output/
+htmlcov/
+*.lcov
+junit.xml
+test-results/
+
+# local override files (nobody should have these checked in, and yet)
+*.local
+*.override
+local_config.*
+
+# generated docs — rebuild from source don't be lazy
+docs/_build/
+docs/generated/
+
+# misc
+*.log
+*.bak
+*.tmp
+npm-debug.log*
+yarn-error.log
+.cache/
+.parcel-cache/

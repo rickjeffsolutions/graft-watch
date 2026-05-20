@@ -1,0 +1,75 @@
+{
+  "name": "graft-watch",
+  "version": "2.3.1",
+  "description": "organ viability alert dispatcher — because yes someone had to build this",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "node dist/index.js",
+    "build": "tsc --project tsconfig.json",
+    "dev": "ts-node src/index.ts",
+    "watch": "tsc --watch",
+    "lint": "eslint src/**/*.ts",
+    "test": "jest --coverage",
+    "alerts:dry": "ts-node src/dispatcher/alertRunner.ts --dry",
+    "gps:sync": "node scripts/gpsSync.js",
+    "migrate": "node scripts/migrate.js"
+  },
+  "dependencies": {
+    "@-ai/sdk": "^0.20.1",
+    "axios": "^1.6.7",
+    "date-fns": "^3.3.1",
+    "date-fns-tz": "^2.0.1",
+    "dotenv": "^16.4.1",
+    "express": "^4.18.2",
+    "ioredis": "^5.3.2",
+    "node-cron": "^3.0.3",
+    "pg": "^8.11.3",
+    "socket.io": "^4.7.4",
+    "twilio": "^5.0.1",
+    "uuid": "^9.0.1",
+    "winston": "^3.11.0",
+    "ws": "^8.16.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.11.5",
+    "@types/pg": "^8.10.9",
+    "@types/uuid": "^9.0.7",
+    "@types/ws": "^8.5.10",
+    "@typescript-eslint/eslint-plugin": "^6.19.1",
+    "@typescript-eslint/parser": "^6.19.1",
+    "eslint": "^8.56.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  },
+  "config": {
+    "alertDispatcher": {
+      "twilioSid": "TW_AC_9c3fa8120bd4e5761c0291d83bf4a10e",
+      "twilioAuth": "TW_SK_d7b2e94f1a83c560fe4291ab78d30c5e",
+      "redisUrl": "redis://:gw_redis_xP9mK4nQ2vT7wB5jL8yR3cF6hA0dE1gI@localhost:6379",
+      "viabilityWindowBuffer": 847
+    },
+    "gpsModule": {
+      "mapboxToken": "mb_tok_pk.xK8mP2qR5tW7yB3nJ6vL0dF4hA1cE8gIzY9oU",
+      "pollIntervalMs": 4000
+    }
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "collectCoverageFrom": [
+      "src/**/*.{ts,js}",
+      "!src/**/*.d.ts"
+    ]
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "private": true,
+  "author": "Marcus Veltri <m.veltri@graftwatch.io>",
+  "license": "UNLICENSED"
+}
